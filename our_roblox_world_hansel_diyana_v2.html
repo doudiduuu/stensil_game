@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Roblox World — Hansel & Diyana</title>
+<style>
+:root{--pink:#ff8fca;--purple:#9a83ff;--blue:#73c9ff;--ink:#29234a;--glass:rgba(255,255,255,.78)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,ui-rounded,"Trebuchet MS",system-ui,sans-serif;color:var(--ink);background:#17142c;overflow-x:hidden}
+.sky{min-height:100vh;background:radial-gradient(circle at 15% 15%,#ffc4e8 0,transparent 27%),radial-gradient(circle at 85% 10%,#a8cfff 0,transparent 28%),linear-gradient(145deg,#30265d,#7962b5 48%,#f4a9d0);position:relative;overflow:hidden}
+.sky:before,.sky:after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.13);filter:blur(2px)}
+.sky:before{width:360px;height:360px;left:-100px;bottom:8%}.sky:after{width:420px;height:420px;right:-120px;top:35%}
+nav{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:20px clamp(16px,5vw,70px);color:white}
+.logo{font-weight:1000;letter-spacing:.08em;text-shadow:0 3px 0 #6852a0}.navtag{background:#ffffff30;border:1px solid #ffffff55;padding:9px 14px;border-radius:99px;font-size:.82rem}
+main{position:relative;z-index:1;max-width:1100px;margin:auto;padding:28px 20px 70px}
+.hero{text-align:center;color:white;padding:38px 10px 22px}
+.eyebrow{font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;font-weight:900;color:#fff1fb}
+h1{font-size:clamp(2.5rem,8vw,5.8rem);line-height:.98;margin:14px 0;text-shadow:0 6px 0 #6d519b,0 12px 30px #2b1d56aa;letter-spacing:-.055em}
+.hero p{font-size:clamp(1rem,2.5vw,1.2rem);max-width:600px;margin:15px auto 24px;color:#fff9ff}
+.cta{border:0;border-radius:16px;padding:14px 23px;font-size:1rem;font-weight:950;color:#4b326f;background:linear-gradient(135deg,#fff,#ffd7ed);box-shadow:0 6px 0 #c27fb3,0 12px 25px #2b1d5644;cursor:pointer;transition:.15s}
+.cta:hover{transform:translateY(-3px);box-shadow:0 9px 0 #c27fb3,0 15px 28px #2b1d5644}.cta:active{transform:translateY(3px);box-shadow:0 2px 0 #c27fb3}
+.playerbar{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin:25px auto 38px}
+.player{display:flex;align-items:center;gap:10px;padding:10px 15px;background:#ffffffdf;border:2px solid #fff;border-radius:18px;box-shadow:0 8px 20px #39215b33;font-weight:950}
+.avatar{width:40px;height:40px;position:relative;background:#f4c69f;border:3px solid #fff;border-radius:10px;box-shadow:0 3px 0 #b47da8;overflow:hidden}
+.avatar:before{content:"";position:absolute;left:0;right:0;top:0;height:13px;background:#51304a}
+.avatar:after{content:"•  •";position:absolute;top:12px;left:7px;font-size:14px;letter-spacing:2px;color:#34243d}
+.flag{width:42px;height:25px;border:1px solid #ddd;border-radius:3px;box-shadow:0 2px 4px #0002;flex:none}
+.heart{font-size:1.5rem;color:#ff5caa;text-shadow:0 2px white}
+.section{background:var(--glass);backdrop-filter:blur(12px);border:1px solid #fff9;border-radius:26px;padding:clamp(18px,4vw,30px);margin:22px 0;box-shadow:0 16px 40px #27194a30}
+.section h2{margin:0 0 8px;font-size:clamp(1.4rem,4vw,2rem);color:#49356f}
+.sub{margin:0 0 20px;color:#6b5b84}
+.world{height:230px;border-radius:22px;position:relative;overflow:hidden;background:linear-gradient(#8fd5ff,#e5c8ff 70%,#9cddc2);border:3px solid white}
+.sun{position:absolute;width:65px;height:65px;border-radius:50%;background:#fff3ae;right:12%;top:22px;box-shadow:0 0 35px #fff7ae}
+.cloud{position:absolute;width:100px;height:30px;background:#fff;border-radius:30px;top:45px;left:13%;box-shadow:22px -12px 0 -3px white,48px 0 0 -5px white;opacity:.9}
+.island{position:absolute;bottom:-55px;left:50%;transform:translateX(-50%);width:75%;height:130px;background:#75d6a6;border-radius:50% 50% 0 0;border-top:12px solid #b5f2c7;box-shadow:inset 0 -25px #55b989}
+.blocktree{position:absolute;bottom:72px;left:20%;width:22px;height:62px;background:#9b654f}.blocktree:before{content:"";position:absolute;width:70px;height:65px;background:#4fae85;left:-24px;top:-40px;border-radius:18px}
+.blocktree.two{left:auto;right:20%;transform:scale(.8)}
+.portal{position:absolute;bottom:56px;left:50%;transform:translateX(-50%);width:86px;height:110px;border:10px solid #a779ff;border-bottom:0;border-radius:50px 50px 0 0;box-shadow:0 0 25px #b37aff;background:#ffffff55}
+.sections-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.tile{border:2px solid white;border-radius:20px;padding:18px;background:linear-gradient(135deg,#fff,#f5e8ff);text-align:left;cursor:pointer;box-shadow:0 5px 0 #d7c3e9;transition:.15s;color:var(--ink)}
+.tile:hover{transform:translateY(-3px)}.tile .emoji{font-size:2rem}.tile h3{margin:8px 0 5px}.tile p{margin:0;color:#776987;font-size:.9rem}
+.panel{display:none;margin-top:18px;padding:20px;background:#fff;border-radius:18px;border:2px dashed #d6b8f4}.panel.active{display:block}
+.question{font-weight:900;font-size:1.1rem;margin:12px 0}
+.answers{display:grid;gap:9px}.answer{border:2px solid #e8d9f4;background:#fbf7ff;border-radius:12px;padding:11px 13px;text-align:left;font-weight:750;cursor:pointer;color:#44365d}.answer:hover{border-color:#ad8ce8}.answer.correct{background:#e1ffef;border-color:#55c98a}.answer.wrong{background:#fff0f3;border-color:#ff8da8}
+.progress{height:9px;background:#eee4f6;border-radius:99px;overflow:hidden;margin:14px 0}.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#ff8fca,#9b83ff);transition:.3s}
+.note{padding:16px;border-radius:15px;background:#fff4fb;border-left:5px solid #f58fc7;line-height:1.65}
+input,textarea{width:100%;border:2px solid #e8d9f4;border-radius:12px;padding:11px;font:inherit;color:var(--ink);background:#fff}
+textarea{min-height:90px;resize:vertical}
+.small{font-size:.82rem;color:#7a6c8e}
+footer{text-align:center;color:#fff;padding:18px;font-size:.88rem}
+.spark{position:absolute;opacity:.7;color:white;animation:float 5s ease-in-out infinite}.s1{top:28%;left:8%}.s2{top:48%;right:7%;animation-delay:1s}.s3{top:12%;right:18%;animation-delay:2s}
+@keyframes float{50%{transform:translateY(-15px) rotate(15deg)}}
+@media(max-width:650px){.sections-grid{grid-template-columns:1fr}.playerbar{gap:8px}.player{padding:8px 10px}.world{height:190px}}
+</style>
+</head>
+<body>
+<div class="sky">
+<nav><div class="logo">✦ OUR LITTLE SERVER</div><div class="navtag">2 PLAYERS · 1 WORLD ♡</div></nav>
+<main>
+<div class="hero">
+<div class="eyebrow">A tiny universe made for two</div>
+<h1>Welcome to<br>OUR ROBLOX WORLD</h1>
+<p>Just us, one adventure at a time. Ready to explore our little world?</p>
+<button class="cta" onclick="document.getElementById('game').scrollIntoView({behavior:'smooth'})">▶ START OUR ADVENTURE</button>
+</div>
+<div class="playerbar">
+<div class="player"><div class="avatar"></div><span>HANSEL</span>
+<!-- Sabah flag: Mount Kinabalu canton + blue, white and red bands -->
+<svg class="flag" viewBox="0 0 120 60" role="img" aria-label="Bendera Sabah">
+<rect width="120" height="60" fill="#e53935"/><rect x="0" y="0" width="60" height="40" fill="#b9e5f5"/><rect x="60" y="0" width="60" height="20" fill="#168ac5"/><rect x="60" y="20" width="60" height="20" fill="#fff"/><rect x="0" y="40" width="120" height="20" fill="#df3038"/>
+<path d="M8 35 L19 13 L26 24 L33 17 L49 35 Z" fill="#123d83"/>
+</svg><span class="small">SABAH</span></div>
+<div class="heart">♡</div>
+<div class="player"><div class="avatar" style="background:#e9ad91"><div></div></div><span>DIYANA</span>
+<!-- Melaka flag: blue canton with crescent/star, red upper-right, white lower half -->
+<svg class="flag" viewBox="0 0 120 60" role="img" aria-label="Bendera Melaka">
+<rect width="120" height="60" fill="#fff"/><rect width="60" height="30" fill="#101d59"/><rect x="60" width="60" height="30" fill="#e32636"/>
+<circle cx="22" cy="15" r="9" fill="#ffdf35"/><circle cx="26" cy="12" r="8" fill="#101d59"/>
+<polygon points="39,5 41,11 47,11 42,15 44,21 39,17 34,21 36,15 31,11 37,11" fill="#ffdf35"/>
+</svg><span class="small">MELAKA</span></div>
+</div>
+<section class="section">
+<h2>🌈 Our little world</h2><p class="sub">A place where Sabah and Melaka meet.</p>
+<div class="world"><div class="sun"></div><div class="cloud"></div><div class="blocktree"></div><div class="blocktree two"></div><div class="island"></div><div class="portal"></div><span class="spark s1">✦</span><span class="spark s2">✧</span><span class="spark s3">♡</span></div>
+</section>
+<section class="section" id="game">
+<h2>🎮 Choose your next quest</h2><p class="sub">Tap a game tile to unlock an activity.</p>
+<div class="sections-grid">
+<button class="tile" onclick="showPanel('obby')"><div class="emoji">🧱</div><h3>Love Obby</h3><p>Hop through the floating platforms.</p></button>
+<button class="tile" onclick="showPanel('quiz')"><div class="emoji">💌</div><h3>Memory Quiz</h3><p>How well do you remember our story?</p></button>
+<button class="tile" onclick="showPanel('letter')"><div class="emoji">💗</div><h3>Secret Love Letter</h3><p>A little note waiting just for you.</p></button>
+<button class="tile" onclick="showPanel('treasure')"><div class="emoji">🎁</div><h3>Treasure Chest</h3><p>Unlock your surprise.</p></button>
+</div>
+<div class="panel" id="obby">
+<h3>🧱 Mini Obby Challenge</h3><p>Cross the little bridge! Click each platform in order to reach the portal.</p>
+<div id="steps" style="display:flex;gap:8px;flex-wrap:wrap;margin:15px 0">
+<button class="cta" onclick="obbyStep(1)">1 · START</button><button class="cta" onclick="obbyStep(2)">2 · JUMP</button><button class="cta" onclick="obbyStep(3)">3 · JUMP</button><button class="cta" onclick="obbyStep(4)">4 · FINISH</button></div>
+<p id="obbyMsg" class="note">Your adventure begins here, player one!</p>
+</div>
+<div class="panel" id="quiz">
+<h3>💌 Memory Quiz: Hansel & Diyana</h3><p class="small">10 little questions about our story, our everyday moments, and the memories we hope to make. ♡</p>
+<div class="progress"><span id="quizProgress"></span></div>
+<div id="quizArea"></div><p id="quizScore" class="note" style="display:none"></p>
+<button class="cta" id="restartQuiz" style="display:none" onclick="startQuiz()">↻ PLAY AGAIN</button>
+</div>
+<div class="panel" id="letter">
+<h3>💗 A note from Diyana</h3>
+<div class="note" id="loveNote">Hansel, even though Sabah and Melaka are far apart, I’m glad our paths crossed in this little online world. Thank you for being part of my story. Wherever our adventures take us, I hope we keep choosing kindness, laughter and each other. Welcome to our world — just us. ♡</div>
+<p class="small">You can change this message in the HTML under “loveNote”.</p>
+</div>
+<div class="panel" id="treasure">
+<h3>🎁 You found the treasure!</h3>
+<p class="note">🏆 Achievement unlocked: <b>My Favourite Player</b><br>Reward: one big virtual hug, unlimited smiles, and a promise to keep making lovely memories together. ♡</p>
+<button class="cta" onclick="confetti()">✨ CLAIM REWARD</button><div id="reward"></div>
+</div>
+</section>
+<section class="section">
+<h2>🛠️ Make the quiz more personal</h2><p class="sub">Here are extra question ideas you can add when you want the game to feel even more “you two”.</p>
+<ul style="line-height:1.8;padding-left:22px">
+<li>What game did we meet in? <b>Roblox</b></li>
+<li>On what date did we first meet online? <b>24 December</b></li>
+<li>When did Diyana reply? <b>26 December</b></li>
+<li>Which two places make our long-distance story? <b>Sabah and Melaka</b></li>
+<li>What is our little shared world called? <b>Our Roblox World</b></li>
+<li>What is one thing that always makes us laugh? <i>(Add your own answer!)</i></li>
+<li>What was the first nickname or inside joke we had? <i>(Add your own answer!)</i></li>
+</ul>
+<p class="small">Tip: replace any answer if your real memory is different. The quiz is a sweet game, not a test. ♡</p>
+</section>
+</main>
+<footer>Made with ♡ by Diyana · Player 1: Hansel · Player 2: Diyana</footer>
+</div>
+<script>
+const questions=[
+ {q:"Where did Hansel and Diyana first meet?",a:["Instagram","Roblox","At school","Through a friend"],correct:1,why:"Our story began in Roblox! 🎮"},
+ {q:"What date did they first meet online?",a:["24 December","26 December","1 January","14 February"],correct:0,why:"24 December — the beginning of this little story. ♡"},
+ {q:"When did Diyana reply to Hansel?",a:["20 December","24 December","26 December","31 December"],correct:2,why:"26 December — a reply that became part of the story. 💌"},
+ {q:"Which places are part of our long-distance story?",a:["Kedah & Johor","Sabah & Melaka","Perlis & Selangor","Penang & Sarawak"],correct:1,why:"Sabah 🤍 Melaka — two places, one shared adventure."},
+ {q:"What is the name of our special game world?",a:["Only My Server","Our Roblox World","Obby Island","The Pink Tower"],correct:1,why:"Welcome to our ROBLOX world, just us! ✨"},
+ {q:"Who started our very first conversation?",a:["My dearest Hansel","Diyana","A Roblox friend","We both started at once"],correct:0,why:"It was my sayangku Hansel who started our first conversation. And look at the little story that grew from it. ♡"},
+ {q:"What was our first impression of each other?",a:["A little awkward","Instantly competitive","A comforting feeling, like my heart felt at ease","We had nothing to talk about"],correct:2,why:"From the beginning, there was a lovely ease in our hearts — a feeling that just felt right. 💗"},
+ {q:"What is our favourite thing to do together?",a:["Compete in every game","Keep each other updated and share the little moments of our days","Watch the same movie in silence","Only talk on special occasions"],correct:1,why:"It's the everyday updates and little stories that help us feel included in each other's world. 🌷"},
+ {q:"What is one dream we hope to achieve together?",a:["Build the biggest Roblox tower","Travel to every country","Finally meet each other someday and make a real-life memory together","Win every online game"],correct:2,why:"One day, we hope the distance becomes a journey we can look back on — and we finally get to meet. ✨"},
+ {q:"What makes our relationship special?",a:["Being perfect all the time","Never having difficult days","Choosing to stay, appreciating one another, and treasuring every moment we've shared","Always agreeing on everything"],correct:2,why:"What makes us special is that we keep showing up, choosing to stay, and appreciating even the smallest moments we've shared. That's something worth treasuring. 🤍"}
+]
+let qi=0,score=0;
+function showPanel(id){document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');if(id==='quiz')startQuiz();document.getElementById(id).scrollIntoView({behavior:'smooth',block:'nearest'})}
+function startQuiz(){qi=0;score=0;document.getElementById('quizScore').style.display='none';document.getElementById('restartQuiz').style.display='none';renderQuestion()}
+function renderQuestion(){
+ const area=document.getElementById('quizArea');if(qi>=questions.length){area.innerHTML='<h3>Quest completed! 🎉</h3>';document.getElementById('quizProgress').style.width='100%';let msg=`You got ${score} out of ${questions.length} correct!`;document.getElementById('quizScore').style.display='block';document.getElementById('quizScore').textContent=msg+' No matter the score, you are both the real winning team. ♡';document.getElementById('restartQuiz').style.display='inline-block';return}
+ const q=questions[qi];document.getElementById('quizProgress').style.width=(qi/questions.length*100)+'%';
+ area.innerHTML=`<div class="small">QUESTION ${qi+1} / ${questions.length}</div><div class="question">${q.q}</div><div class="answers">${q.a.map((a,i)=>`<button class="answer" onclick="chooseAnswer(${i})">${String.fromCharCode(65+i)}. ${a}</button>`).join('')}</div><p id="feedback" class="small"></p>`;
+}
+function chooseAnswer(i){const q=questions[qi];const buttons=document.querySelectorAll('.answer');buttons.forEach((b,n)=>{b.disabled=true;if(n===q.correct)b.classList.add('correct');else if(n===i)b.classList.add('wrong')});if(i===q.correct)score++;document.getElementById('feedback').textContent=(i===q.correct?'Correct! ✨ ':'Not quite — ') + q.why;setTimeout(()=>{qi++;renderQuestion()},1400)}
+let obby=0;function obbyStep(n){if(n===obby+1){obby=n;document.getElementById('obbyMsg').textContent=n===4?'🏆 OBBY COMPLETE! You made it to the portal. Teamwork unlocked!':'Nice jump! Platform '+n+' cleared. Keep going!';if(n===4)confetti()}else{document.getElementById('obbyMsg').textContent='Oops! Follow the platform numbers in order. Try again, player!'} }
+function confetti(){const box=document.getElementById('reward');box.innerHTML='🎉 ✨ 💖 ✨ 🎉<br><b>Surprise unlocked!</b><br>Sending good vibes from Melaka to Sabah and back!';}
+</script>
+</body>
+</html>
