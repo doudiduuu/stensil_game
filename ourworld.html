@@ -1,0 +1,225 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Diyana & Hansel | Our Little World</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#111a30;color:#fff;font-family:Arial,sans-serif;overflow:hidden}
+canvas{display:block;width:100vw;height:100vh}
+button,input,select{font:inherit}
+button{border:0;border-radius:12px;padding:11px 15px;background:#ffafd0;color:#392039;font-weight:bold;cursor:pointer}
+button:hover{background:#ffd5e5;transform:translateY(-2px)}
+#opening,#custom,#panel{position:fixed;inset:0;z-index:10;display:flex;align-items:center;justify-content:center;padding:16px}
+#opening{background:linear-gradient(145deg,#172c55,#76528d,#f1a9c9);overflow:hidden}
+.card{background:#1d2b49ee;border:1px solid #ffffff55;border-radius:22px;padding:23px;width:min(500px,96vw);max-height:92vh;overflow:auto;text-align:center;box-shadow:0 18px 60px #0007}
+h1{color:#ffb8d7}
+input,select{width:100%;padding:12px;border-radius:10px;border:0;margin:6px 0}
+#custom,#panel{display:none;background:#10182cdd;backdrop-filter:blur(5px)}
+#panel{z-index:12}
+#panel .card{max-width:520px}
+#hud{position:fixed;top:12px;left:12px;z-index:4;background:#14213bdc;padding:12px 15px;border-radius:14px;border:1px solid #ffffff33}
+#hud strong{color:#ffafd0}
+#destinations{position:fixed;right:12px;top:12px;z-index:4;display:flex;flex-direction:column;gap:5px;max-height:80vh;overflow:auto}
+#destinations button{font-size:12px;padding:9px;background:#1b2a49eF;color:#fff;border:1px solid #ffffff55}
+#destinations button.active{background:#ffafd0;color:#32162b}
+#bottom{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);z-index:4;display:flex;gap:6px;flex-wrap:wrap;justify-content:center;width:95%}
+#bottom button{font-size:12px}
+#hint{position:fixed;bottom:75px;left:12px;z-index:4;font-size:12px;background:#14213bdc;padding:9px;border-radius:10px}
+#toast{position:fixed;top:90px;left:50%;transform:translateX(-50%);z-index:6;background:#ffafd0;color:#32162b;padding:12px 18px;border-radius:20px;font-weight:bold;display:none}
+#avatarPreview{display:flex;justify-content:center;gap:35px;margin:15px}
+.preview{font-size:60px;padding:14px;background:#ffffff19;border-radius:18px}
+.choice{display:block;width:100%;text-align:left;background:#405174;color:white;margin:7px 0}
+.choice:hover{background:#647ba9}
+#motivation{font-size:20px;line-height:1.6;color:#ffe0ed;min-height:90px}
+.small{font-size:12px;color:#d8dff0}
+.float{position:absolute;animation:float 4s ease-in-out infinite;pointer-events:none}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-23px) rotate(5deg)}}
+#opening h1{font-size:clamp(30px,6vw,52px);text-shadow:0 0 25px #ff91c5}
+</style>
+</head>
+<body>
+<canvas id="world"></canvas>
+
+<div id="opening">
+ <div class="float" style="left:10%;top:15%;font-size:36px">♡</div>
+ <div class="float" style="right:12%;top:22%;font-size:32px;animation-delay:1s">✦</div>
+ <div class="float" style="left:20%;bottom:15%;font-size:28px;animation-delay:2s">💗</div>
+ <div class="card">
+  <div style="font-size:52px;animation:float 2s infinite">🌷</div>
+  <h1>OUR LITTLE WORLD</h1>
+  <p>A little universe made for two special characters.</p>
+  <div style="font-size:35px">🧑🏻‍🦱 ♡ 👩🏻‍🦰</div>
+  <p><strong>Diyana & Hansel</strong></p>
+  <p class="small">Explore • Play • Learn • Collect memories</p>
+  <button onclick="showCustom()" style="font-size:16px;padding:15px 25px">ENTER OUR WORLD ✨</button>
+ </div>
+</div>
+
+<div id="custom">
+ <div class="card">
+  <h1>CHARACTER STUDIO</h1>
+  <p>Customise both characters before entering!</p>
+  <div id="avatarPreview">
+   <div><div class="preview" id="diyanaPreview">👩🏻‍🦰</div><b>Diyana</b></div>
+   <div><div class="preview" id="hanselPreview">🧑🏻‍🦱</div><b>Hansel</b></div>
+  </div>
+  <p><b>Diyana's avatar</b></p>
+  <select id="diyanaLook" onchange="updatePreview()">
+   <option value="👩🏻‍🦰">Girl with red hair</option>
+   <option value="👩🏻">Girl</option>
+   <option value="👩🏻‍🦱">Curly hair girl</option>
+   <option value="👩🏻‍🦳">Light hair girl</option>
+  </select>
+  <p><b>Hansel's avatar</b></p>
+  <select id="hanselLook" onchange="updatePreview()">
+   <option value="🧑🏻‍🦱">Curly hair boy</option>
+   <option value="🧑🏻">Boy</option>
+   <option value="👨🏻">Boy 2</option>
+   <option value="🧑🏽">Boy 3</option>
+  </select>
+  <p><b>Choose Hansel's outfit</b></p>
+  <select id="hanselColour">
+   <option value="#6395dc">Blue</option>
+   <option value="#78c7a0">Green</option>
+   <option value="#ad8ce8">Purple</option>
+   <option value="#e88bb9">Pink</option>
+   <option value="#e6a45d">Orange</option>
+  </select>
+  <p><b>Choose Diyana's outfit</b></p>
+  <select id="diyanaColour">
+   <option value="#e88bb9">Pink</option>
+   <option value="#6395dc">Blue</option>
+   <option value="#78c7a0">Green</option>
+   <option value="#ad8ce8">Purple</option>
+  </select>
+  <button onclick="begin()">LET'S GO TO OUR WORLD ♡</button>
+ </div>
+</div>
+
+<div id="hud" style="display:none">
+ <strong>♡ DIYANA & HANSEL ♡</strong><br>
+ <span id="location">Playground</span><br>
+ ⭐ Points: <span id="points">0</span><br>
+ 💗 Hearts: <span id="hearts">0</span>
+</div>
+
+<div id="destinations" style="display:none">
+ <button onclick="travel('playground')">🎠 Playground</button>
+ <button onclick="travel('cake')">🎂 Cake Garden</button>
+ <button onclick="travel('gift')">🎁 Gift Island</button>
+ <button onclick="travel('study')">📚 Study Corner</button>
+ <button onclick="travel('beach')">🌴 Dream Beach</button>
+ <button onclick="travel('star')">🌟 Star Island</button>
+</div>
+
+<div id="hint" style="display:none">WASD / Arrow keys: move · SPACE: jump</div>
+<div id="bottom" style="display:none">
+ <button onclick="interact()">✨ INTERACT</button>
+ <button onclick="openQuiz()">❓ QUIZ</button>
+ <button onclick="sayLove()">💗 MESSAGE</button>
+</div>
+<div id="toast"></div>
+
+<div id="panel">
+ <div class="card" id="panelContent"></div>
+</div>
+
+<script>
+const canvas=document.getElementById("world");
+const ctx=canvas.getContext("2d");
+let W=innerWidth,H=innerHeight;
+function resize(){W=canvas.width=innerWidth;H=canvas.height=innerHeight}
+window.addEventListener("resize",resize);resize();
+
+const zones={
+ playground:{name:"Playground",sky:["#83c8f0","#e6d8ff"],floor:"#72c9a2",items:["Swing","Slide","Seesaw"]},
+ cake:{name:"Cake Garden",sky:["#f3a9cc","#fbe4e8"],floor:"#e6a1c7",items:["Birthday Cake","Candies","Flowers"]},
+ gift:{name:"Gift Island",sky:["#a4a2ed","#e6c6f4"],floor:"#b2a1e5",items:["Mystery Gift","Teddy Bear","Heart Box"]},
+ study:{name:"Study Corner",sky:["#82b9d6","#d9e9df"],floor:"#8cbd9c",items:["Study Desk","Books","Lamp"]},
+ beach:{name:"Dream Beach",sky:["#70c9e8","#f8dfb2"],floor:"#e8ce8c",items:["Palm Tree","Shells","Starfish"]},
+ star:{name:"Star Island",sky:["#303c77","#8e7bc7"],floor:"#897cbb",items:["Moon","Stars","Magic Portal"]}
+};
+
+let zone="playground",points=0,hearts=0;
+let started=false,modal=false,openedGift=false,cutCake=false;
+let player={x:0,z:0,y:0,vy:0,ground:true};
+let companion={x:-1.5,z:0};
+let camera={x:0,z:0};
+let avatarD="👩🏻‍🦰",avatarH="🧑🏻‍🦱";
+let colourD="#e88bb9",colourH="#6395dc";
+let playerName="Hansel";
+let keys={},lastTime=0;
+let collected={};
+
+const motivation=[
+"Believe in yourself, even when things feel difficult.",
+"You are capable of more than you realise.",
+"One small step is still progress.",
+"Keep learning. Keep growing. Keep shining.",
+"Your effort today builds your tomorrow.",
+"Take your time. You do not need to rush.",
+"Every challenge is a chance to become stronger.",
+"Rest when you need to. Your wellbeing matters.",
+"I hope you never stop believing in your dreams.",
+"Be proud of how far you have come.",
+"Your ideas deserve to be heard.",
+"Do not let one difficult day define you.",
+"Keep your curiosity alive.",
+"You deserve to celebrate your little victories.",
+"Stay kind, even when the world feels difficult.",
+"Your future is full of possibilities.",
+"Trust the process and keep moving forward.",
+"Learn from mistakes. They are part of growing.",
+"May you always find a reason to smile.",
+"I believe in you. Keep going, Hansel!"
+];
+
+const quiz=[
+ {q:"Where did our story begin?",a:["Roblox","A classroom","A library"],c:0},
+ {q:"What date did we first meet online?",a:["24 December","14 February","1 January"],c:0},
+ {q:"When did Diyana reply?",a:["26 December","25 December","31 December"],c:0},
+ {q:"What is one thing that keeps us connected?",a:["Sharing little moments","Ignoring messages","Never talking"],c:0},
+ {q:"What is our dream?",a:["Meet someday and make real memories","Buy a spaceship","Become superheroes"],c:0},
+ {q:"What should we do when something feels difficult?",a:["Communicate and understand","Give up immediately","Ignore everything"],c:0},
+ {q:"Which place is waiting for you in this world?",a:["Study Corner","A volcano","A haunted prison"],c:0},
+ {q:"What can you collect in this world?",a:["Hearts and points","Homework only","Nothing"],c:0},
+ {q:"What is the best kind of memory?",a:["A meaningful moment together","A forgotten password","A broken controller"],c:0},
+ {q:"Who made this little world?",a:["Diyana","A game studio","A random robot"],c:0}
+];
+
+function showCustom(){document.getElementById("opening").style.display="none";document.getElementById("custom").style.display="flex"}
+function updatePreview(){
+ document.getElementById("diyanaPreview").textContent=document.getElementById("diyanaLook").value;
+ document.getElementById("hanselPreview").textContent=document.getElementById("hanselLook").value;
+}
+function begin(){
+ avatarD=document.getElementById("diyanaLook").value;
+ avatarH=document.getElementById("hanselLook").value;
+ colourD=document.getElementById("diyanaColour").value;
+ colourH=document.getElementById("hanselColour").value;
+ document.getElementById("custom").style.display="none";
+ ["hud","destinations","bottom","hint"].forEach(id=>document.getElementById(id).style.display="block");
+ started=true;travel("playground");requestAnimationFrame(loop);
+}
+function toast(text){
+ const t=document.getElementById("toast");
+ t.textContent=text;t.style.display="block";
+ clearTimeout(toast.timer);toast.timer=setTimeout(()=>t.style.display="none",2200);
+}
+function travel(where){
+ if(!started)return;
+ zone=where;player.x=0;player.z=0;player.y=0;player.vy=0;player.ground=true;
+ companion.x=-1.5;companion.z=0;
+ document.getElementById("location").textContent=zones[zone].name;
+ document.querySelectorAll("#destinations button").forEach(b=>b.classList.remove("active"));
+ const buttons=[...document.querySelectorAll("#destinations button")];
+ const index=Object.keys(zones).indexOf(zone);
+ buttons[index]?.classList.add("active');
+ toast("Travelling to "+zones[zone].name+"!");
+}
+</script>
+</body>
+</html>
